@@ -26,6 +26,6 @@ jobs:
       - name: Publish the APK as a release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.2
-          name: JasminLearna App v1.0.2
+          tag_name: v1.0.3
+          name: JasminLearna App v1.0.3
           files: build/app/outputs/flutter-apk/app-release.apk
