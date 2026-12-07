@@ -31,41 +31,51 @@ class SettingsScreen extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 52,
-                height: 52,
+                width: 54,
+                height: 54,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border.all(color: JLColors.goldLight, width: 1.6),
-                  borderRadius: BorderRadius.circular(14),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
                 ),
                 child: const Text(
                   'JL',
                   style: TextStyle(
-                    fontFamily: 'serif',
-                    fontWeight: FontWeight.w700,
-                    color: JLColors.goldLight,
-                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: JLColors.navy,
+                    fontSize: 19,
                   ),
                 ),
               ),
               const SizedBox(width: 14),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Settings',
+                    const Text(
+                      'JasminLearna Academy',
                       style: TextStyle(
-                        fontFamily: 'serif',
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 19,
+                        fontWeight: FontWeight.w800,
                         color: Colors.white,
                       ),
                     ),
-                    SizedBox(height: 2),
-                    Text(
-                      'Your app, your way — tap any item to open it.',
-                      style: TextStyle(color: Color(0xFFC7D3E3), fontSize: 12.5),
+                    const SizedBox(height: 2),
+                    const Text(
+                      'Settings — tap any item to open it.',
+                      style: TextStyle(color: Color(0xFFD9F2EF), fontSize: 12.5),
+                    ),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: const Color(0x33FFFFFF),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        'App version 1.0.4',
+                        style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+                      ),
                     ),
                   ],
                 ),
@@ -74,41 +84,61 @@ class SettingsScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 18),
-        _MenuTile(
-          icon: Icons.person,
-          title: 'Your chat name',
-          subtitle: 'The name other learners see in the chat',
-          onTap: () => _push(context, const _NameScreen()),
+        const _GroupLabel('Learning'),
+        _GroupCard(
+          children: [
+            _MenuTile(
+              icon: Icons.person,
+              title: 'Your chat name',
+              subtitle: 'The name other learners see in the chat',
+              onTap: () => _push(context, const _NameScreen()),
+            ),
+            _MenuTile(
+              icon: Icons.text_fields,
+              title: 'Text size',
+              subtitle: 'Make reading smaller or larger',
+              onTap: () => _push(context, const _TextSizeScreen()),
+              last: true,
+            ),
+          ],
         ),
-        _MenuTile(
-          icon: Icons.text_fields,
-          title: 'Text size',
-          subtitle: 'Make reading smaller or larger',
-          onTap: () => _push(context, const _TextSizeScreen()),
+        const SizedBox(height: 18),
+        const _GroupLabel('App'),
+        _GroupCard(
+          children: [
+            _MenuTile(
+              icon: Icons.system_update,
+              title: 'App updates',
+              subtitle: 'Check for the newest version of the app',
+              onTap: () => _push(context, const _UpdatesScreen()),
+            ),
+            _MenuTile(
+              icon: Icons.lock,
+              title: 'Your account',
+              subtitle: 'Your sign-in and signing out',
+              onTap: () => _push(context, const _AccountScreen()),
+              last: true,
+            ),
+          ],
         ),
-        _MenuTile(
-          icon: Icons.system_update,
-          title: 'App updates',
-          subtitle: 'Check for the newest version of the app',
-          onTap: () => _push(context, const _UpdatesScreen()),
-        ),
-        _MenuTile(
-          icon: Icons.lock,
-          title: 'Your account',
-          subtitle: 'Your sign-in and signing out',
-          onTap: () => _push(context, const _AccountScreen()),
-        ),
-        _MenuTile(
-          icon: Icons.contact_phone,
-          title: 'Contact the academy',
-          subtitle: 'Website, Instagram, WhatsApp and phone',
-          onTap: () => _push(context, const _ContactScreen()),
-        ),
-        _MenuTile(
-          icon: Icons.info,
-          title: 'About JasminLearna',
-          subtitle: 'About this app',
-          onTap: () => _push(context, const _AboutScreen()),
+        const SizedBox(height: 18),
+        const _GroupLabel('Support'),
+        _GroupCard(
+          children: [
+            _MenuTile(
+              icon: Icons.contact_phone,
+              title: 'Contact the academy',
+              subtitle: 'Website, Instagram, WhatsApp and phone',
+              onTap: () => _push(context, const _ContactScreen()),
+            ),
+            _MenuTile(
+              icon: Icons.info,
+              title: 'About JasminLearna',
+              subtitle: 'About this app',
+              onTap: () => _push(context, const _AboutScreen()),
+              last: true,
+            ),
+          ],
         ),
       ],
     );
@@ -119,29 +149,96 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
+class _GroupLabel extends StatelessWidget {
+  final String text;
+  const _GroupLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      child: Text(
+        text.toUpperCase(),
+        style: const TextStyle(
+          color: JLColors.gold,
+          fontWeight: FontWeight.w800,
+          fontSize: 11.5,
+          letterSpacing: 1.6,
+        ),
+      ),
+    );
+  }
+}
+
+class _GroupCard extends StatelessWidget {
+  final List<Widget> children;
+  const _GroupCard({required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: premiumCard(radius: 18),
+      child: Column(children: children),
+    );
+  }
+}
+
 class _MenuTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
-  const _MenuTile({required this.icon, required this.title, required this.subtitle, required this.onTap});
+  final bool last;
+  const _MenuTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.last = false,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: ListTile(
-        leading: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(color: JLColors.navy, borderRadius: BorderRadius.circular(11)),
-          child: Icon(icon, color: JLColors.goldLight, size: 21),
+    return Column(
+      children: [
+        InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE3F4F1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(icon, color: JLColors.navy, size: 21),
+                ),
+                const SizedBox(width: 13),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: const TextStyle(fontWeight: FontWeight.w700, color: JLColors.navy, fontSize: 15)),
+                      const SizedBox(height: 1),
+                      Text(subtitle, style: const TextStyle(color: JLColors.muted, fontSize: 12.5)),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right, color: JLColors.muted),
+              ],
+            ),
+          ),
         ),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, color: JLColors.navy)),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_right, color: JLColors.muted),
-        onTap: onTap,
-      ),
+        if (!last)
+          const Padding(
+            padding: EdgeInsets.only(left: 69, right: 14),
+            child: Divider(height: 1, color: JLColors.line),
+          ),
+      ],
     );
   }
 }
@@ -154,7 +251,12 @@ class _SubScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: JLGradients.navyHero),
+        ),
+      ),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 28), children: [child]),
     );
   }
@@ -297,7 +399,7 @@ class _UpdatesScreen extends StatefulWidget {
 
 /// The version the app checks against, published on the website.
 const _versionFeedUrl = 'https://yasminuom-bot.github.io/jasminlearna/app-version.json';
-const _thisVersionCode = 4;
+const _thisVersionCode = 5;
 
 class _UpdatesScreenState extends State<_UpdatesScreen> {
   String _status = 'You are on version ${JLConfig.appVersion}.';

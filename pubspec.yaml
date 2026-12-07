@@ -1,7 +1,7 @@
 name: jasminlearna_app
 description: JasminLearna — Learn English with Confidence. Free lessons, online classes and a learners' chat, by teacher Jasmin.
 publish_to: "none"
-version: 1.0.3+4
+version: 1.0.4+5
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -12,6 +12,7 @@ dependencies:
   http: ^1.2.0
   shared_preferences: ^2.2.0
   url_launcher: ^6.2.0
+  flutter_svg: ^2.0.10+1
 
 dev_dependencies:
   flutter_test:
@@ -22,3 +23,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/img/
+    - assets/icons/

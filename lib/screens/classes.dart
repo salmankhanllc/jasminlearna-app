@@ -160,7 +160,6 @@ class _CourseCard extends StatelessWidget {
                     child: Text(
                       course.title,
                       style: const TextStyle(
-                        fontFamily: 'serif',
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
@@ -191,7 +190,7 @@ class _CourseCard extends StatelessWidget {
                     course.chip,
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: JLColors.navyDark,
+                      color: Colors.white,
                       fontSize: 16,
                     ),
                   ),

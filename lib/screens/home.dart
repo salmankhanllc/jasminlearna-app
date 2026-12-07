@@ -137,7 +137,7 @@ class _HomeScreenState extends State<HomeScreen>
                           child: const Text(
                             'ONLINE ENGLISH ACADEMY',
                             style: TextStyle(
-                              color: JLColors.navyDark,
+                              color: Colors.white,
                               fontSize: 10.5,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1.4,
@@ -148,7 +148,6 @@ class _HomeScreenState extends State<HomeScreen>
                         const Text(
                           'Learn English\nwith Confidence',
                           style: TextStyle(
-                            fontFamily: 'serif',
                             fontSize: 31,
                             fontWeight: FontWeight.w700,
                             color: Colors.white,
@@ -359,7 +358,6 @@ class _HomeScreenState extends State<HomeScreen>
                     Text(
                       'Learners\u2019 Chat',
                       style: TextStyle(
-                        fontFamily: 'serif',
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
@@ -400,7 +398,6 @@ class _Stat extends StatelessWidget {
           AnimatedCounter(
             value: value,
             style: const TextStyle(
-              fontFamily: 'serif',
               fontSize: 24,
               fontWeight: FontWeight.w700,
               color: JLColors.navy,
@@ -588,7 +585,7 @@ class LessonCard extends StatelessWidget {
                               child: Text(
                                 categoryName!,
                                 style: const TextStyle(
-                                  color: JLColors.navyDark,
+                                  color: Colors.white,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w800,
                                 ),

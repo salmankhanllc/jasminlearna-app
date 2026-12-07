@@ -6,18 +6,18 @@ import 'widgets/anim.dart';
 /// Executed like a modern flagship dashboard: gradients, soft shadows,
 /// generous radii and confident spacing.
 class JLColors {
-  static const navy = Color(0xFF102B46);
-  static const navyDeep = Color(0xFF081A2C);
-  static const navyDark = Color(0xFF0B1F33);
-  static const navySoft = Color(0xFF1B3A5C);
-  static const gold = Color(0xFFC9A227);
-  static const goldBright = Color(0xFFE3B93E);
-  static const goldLight = Color(0xFFE9CE8C);
-  static const ivory = Color(0xFFF7F4EC);
+  static const navy = Color(0xFF0A6E6E);
+  static const navyDeep = Color(0xFF043F3F);
+  static const navyDark = Color(0xFF064F4F);
+  static const navySoft = Color(0xFF0E9594);
+  static const gold = Color(0xFF0E9594);
+  static const goldBright = Color(0xFF2BB3A3);
+  static const goldLight = Color(0xFFE3F4F1);
+  static const ivory = Color(0xFFF2F8F7);
   static const paper = Color(0xFFFFFFFF);
   static const ink = Color(0xFF1D2A38);
-  static const muted = Color(0xFF5A6B7E);
-  static const line = Color(0xFFE9E2D2);
+  static const muted = Color(0xFF5C7472);
+  static const line = Color(0xFFD9EAE6);
 }
 
 /// Signature gradients.
@@ -26,7 +26,7 @@ class JLGradients {
   static const navyHero = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF16334F), Color(0xFF0B1F33), Color(0xFF081A2C)],
+    colors: [Color(0xFF13A89E), Color(0xFF0B7A74), Color(0xFF065A56)],
     stops: [0.0, 0.55, 1.0],
   );
 
@@ -34,7 +34,7 @@ class JLGradients {
   static const goldButton = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFFF0D488), Color(0xFFD9AE3A), Color(0xFFB98F1F)],
+    colors: [Color(0xFF17BEBB), Color(0xFF0E9594), Color(0xFF0A7373)],
     stops: [0.0, 0.55, 1.0],
   );
 
@@ -42,7 +42,7 @@ class JLGradients {
   static const photoShade = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0x00081A2C), Color(0xB3081A2C), Color(0xF2081A2C)],
+    colors: [Color(0x0003211F), Color(0xB303211F), Color(0xF203211F)],
     stops: [0.35, 0.75, 1.0],
   );
 }
@@ -152,13 +152,11 @@ ThemeData buildJLTheme() {
     ),
     textTheme: const TextTheme(
       headlineMedium: TextStyle(
-        fontFamily: 'serif',
         fontWeight: FontWeight.w700,
         color: JLColors.navy,
         height: 1.15,
       ),
       titleLarge: TextStyle(
-        fontFamily: 'serif',
         fontWeight: FontWeight.w700,
         color: JLColors.navy,
         fontSize: 22,
@@ -188,7 +186,7 @@ class GoldButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x4DC9A227),
+              color: Color(0x4D0E9594),
               blurRadius: 14,
               offset: Offset(0, 6),
             ),
@@ -197,13 +195,13 @@ class GoldButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon ?? Icons.arrow_forward, size: 18, color: JLColors.navyDark),
+            Icon(icon ?? Icons.arrow_forward, size: 18, color: Colors.white),
             const SizedBox(width: 8),
             Text(
               label,
               style: const TextStyle(
                 fontWeight: FontWeight.w800,
-                color: JLColors.navyDark,
+                color: Colors.white,
                 fontSize: 15,
               ),
             ),

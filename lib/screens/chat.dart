@@ -258,7 +258,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                       ),
                                       child: const Text(
                                         'Teacher',
-                                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: JLColors.navyDark),
+                                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.white),
                                       ),
                                     ),
                                   ],

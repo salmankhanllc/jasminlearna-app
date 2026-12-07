@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'screens/classes.dart';
 import 'screens/chat.dart';
@@ -69,20 +70,19 @@ class _AppShellState extends State<AppShell> {
         title: Row(
           children: [
             Container(
-              width: 34,
-              height: 34,
+              width: 36,
+              height: 36,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
-                border: Border.all(color: JLColors.goldLight, width: 1.4),
-                borderRadius: BorderRadius.circular(8),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
               ),
               child: const Text(
                 'JL',
                 style: TextStyle(
-                  fontFamily: 'serif',
-                  fontWeight: FontWeight.w700,
-                  color: JLColors.goldLight,
-                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: JLColors.navy,
+                  fontSize: 14.5,
                 ),
               ),
             ),
@@ -93,7 +93,7 @@ class _AppShellState extends State<AppShell> {
               children: [
                 Text(
                   'JasminLearna',
-                  style: TextStyle(fontFamily: 'serif', fontWeight: FontWeight.w700, fontSize: 18),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
                 ),
                 Text(
                   'Learn English with Confidence',
@@ -127,16 +127,50 @@ class _AppShellState extends State<AppShell> {
           child: NavigationBar(
             selectedIndex: _tab,
             onDestinationSelected: _goToTab,
-            destinations: const [
-          NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.menu_book), label: 'Lessons'),
-          NavigationDestination(icon: Icon(Icons.school), label: 'Classes'),
-          NavigationDestination(icon: Icon(Icons.chat_bubble), label: 'Chat'),
-              NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
+            destinations: [
+              NavigationDestination(
+                icon: _navIcon('home', false),
+                selectedIcon: _navIcon('home', true),
+                label: 'Home',
+              ),
+              NavigationDestination(
+                icon: _navIcon('book', false),
+                selectedIcon: _navIcon('book', true),
+                label: 'Lessons',
+              ),
+              NavigationDestination(
+                icon: _navIcon('classes', false),
+                selectedIcon: _navIcon('classes', true),
+                label: 'Classes',
+              ),
+              NavigationDestination(
+                icon: _navIcon('chat', false),
+                selectedIcon: _navIcon('chat', true),
+                label: 'Chat',
+              ),
+              NavigationDestination(
+                icon: _navIcon('settings', false),
+                selectedIcon: _navIcon('settings', true),
+                label: 'Settings',
+              ),
             ],
           ),
         ),
       ),
     );
   }
+}
+
+
+/// Bottom-bar icon: the app's own line icons, tinted by state.
+Widget _navIcon(String name, bool selected) {
+  return SvgPicture.asset(
+    'assets/icons/$name.svg',
+    width: 24,
+    height: 24,
+    colorFilter: ColorFilter.mode(
+      selected ? Colors.white : JLColors.muted,
+      BlendMode.srcIn,
+    ),
+  );
 }
