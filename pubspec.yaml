@@ -1,7 +1,7 @@
 name: jasminlearna_app
 description: JasminLearna — Learn English with Confidence. Free lessons, online classes and a learners' chat, by teacher Jasmin.
 publish_to: "none"
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

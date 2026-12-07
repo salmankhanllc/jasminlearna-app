@@ -247,7 +247,7 @@ class _UpdatesScreen extends StatefulWidget {
 
 /// The version the app checks against, published on the website.
 const _versionFeedUrl = 'https://yasminuom-bot.github.io/jasminlearna/app-version.json';
-const _thisVersionCode = 2;
+const _thisVersionCode = 3;
 
 class _UpdatesScreenState extends State<_UpdatesScreen> {
   String _status = 'You are on version ${JLConfig.appVersion}.';
