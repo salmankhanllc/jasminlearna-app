@@ -16,14 +16,64 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
       children: [
-        const Eyebrow('Your app'),
-        const SizedBox(height: 6),
-        Text('Settings', style: t.headlineMedium),
-        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            gradient: JLGradients.navyHero,
+            borderRadius: BorderRadius.circular(22),
+            boxShadow: const [
+              BoxShadow(color: Color(0x330B1F33), blurRadius: 18, offset: Offset(0, 9)),
+            ],
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  border: Border.all(color: JLColors.goldLight, width: 1.6),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Text(
+                  'JL',
+                  style: TextStyle(
+                    fontFamily: 'serif',
+                    fontWeight: FontWeight.w700,
+                    color: JLColors.goldLight,
+                    fontSize: 20,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Settings',
+                      style: TextStyle(
+                        fontFamily: 'serif',
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      'Your app, your way — tap any item to open it.',
+                      style: TextStyle(color: Color(0xFFC7D3E3), fontSize: 12.5),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
         _MenuTile(
           icon: Icons.person,
           title: 'Your chat name',
@@ -247,7 +297,7 @@ class _UpdatesScreen extends StatefulWidget {
 
 /// The version the app checks against, published on the website.
 const _versionFeedUrl = 'https://yasminuom-bot.github.io/jasminlearna/app-version.json';
-const _thisVersionCode = 3;
+const _thisVersionCode = 4;
 
 class _UpdatesScreenState extends State<_UpdatesScreen> {
   String _status = 'You are on version ${JLConfig.appVersion}.';

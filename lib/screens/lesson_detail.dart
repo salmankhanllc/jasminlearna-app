@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/api.dart';
 import '../theme.dart';
+import 'home.dart' show coverFor, coverIsNetwork;
 
 /// One lesson, read inside the app. The stored lesson content is simple
 /// HTML; it is converted to clean text blocks (headings, paragraphs,
@@ -15,10 +16,26 @@ class LessonDetailScreen extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final blocks = htmlToBlocks(article.content);
     return Scaffold(
-      appBar: AppBar(title: const Text('JasminLearna')),
+      appBar: AppBar(
+        title: const Text('JasminLearna'),
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: JLGradients.navyHero),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
         children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: SizedBox(
+              height: 180,
+              width: double.infinity,
+              child: coverIsNetwork(article)
+                  ? Image.network(article.featuredImage, fit: BoxFit.cover)
+                  : Image.asset(coverFor(article, 0), fit: BoxFit.cover),
+            ),
+          ),
+          const SizedBox(height: 18),
           const Eyebrow('Lesson'),
           const SizedBox(height: 8),
           Text(article.title, style: t.headlineMedium),

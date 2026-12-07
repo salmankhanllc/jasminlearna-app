@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/api.dart';
 import '../theme.dart';
+import '../widgets/anim.dart';
 import 'home.dart';
 import 'lesson_detail.dart';
 
@@ -108,9 +109,14 @@ class _LessonsScreenState extends State<LessonsScreen> {
             ),
           const SizedBox(height: 14),
           if (_loading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
-              child: Center(child: CircularProgressIndicator()),
+            const Column(
+              children: [
+                ShimmerBox(height: 190),
+                SizedBox(height: 12),
+                ShimmerBox(height: 190),
+                SizedBox(height: 12),
+                ShimmerBox(height: 190),
+              ],
             )
           else if (_failed)
             _message(
@@ -119,13 +125,17 @@ class _LessonsScreenState extends State<LessonsScreen> {
           else if (visible.isEmpty)
             _message('No lessons here yet \u2014 please check again soon.')
           else
-            ...visible.map((a) => Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: LessonCard(
-                    article: a,
-                    categoryName: _categoryName(a.categoryId),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => LessonDetailScreen(article: a)),
+            ...visible.asMap().entries.map((e) => Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: FadeInSlide(
+                    delay: Duration(milliseconds: 90 * e.key),
+                    child: LessonCard(
+                      article: e.value,
+                      index: e.key,
+                      categoryName: _categoryName(e.value.categoryId),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => LessonDetailScreen(article: e.value)),
+                      ),
                     ),
                   ),
                 )),

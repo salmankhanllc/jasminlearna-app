@@ -62,6 +62,9 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: JLGradients.navyHero),
+        ),
         titleSpacing: 16,
         title: Row(
           children: [
@@ -111,16 +114,28 @@ class _AppShellState extends State<AppShell> {
           const SettingsScreen(),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: _goToTab,
-        destinations: const [
+      bottomNavigationBar: Container(
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: const [
+            BoxShadow(color: Color(0x260B1F33), blurRadius: 20, offset: Offset(0, 8)),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: NavigationBar(
+            selectedIndex: _tab,
+            onDestinationSelected: _goToTab,
+            destinations: const [
           NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
           NavigationDestination(icon: Icon(Icons.menu_book), label: 'Lessons'),
           NavigationDestination(icon: Icon(Icons.school), label: 'Classes'),
           NavigationDestination(icon: Icon(Icons.chat_bubble), label: 'Chat'),
-          NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
-        ],
+              NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
+            ],
+          ),
+        ),
       ),
     );
   }

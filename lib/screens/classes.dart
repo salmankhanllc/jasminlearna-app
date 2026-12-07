@@ -3,19 +3,22 @@ import '../services/launcher.dart';
 
 import '../config.dart';
 import '../theme.dart';
+import '../widgets/anim.dart';
 
 class _Course {
+  final String photo;
   final String chip;
   final String title;
   final String sub;
   final String desc;
   final List<String> learn;
   final List<String> skills;
-  const _Course(this.chip, this.title, this.sub, this.desc, this.learn, this.skills);
+  const _Course(this.photo, this.chip, this.title, this.sub, this.desc, this.learn, this.skills);
 }
 
 const _courses = <_Course>[
   _Course(
+    'assets/img/students-learning.jpg',
     'SE',
     'Spoken English',
     'Conversation classes that build fluency, pronunciation and confidence.',
@@ -31,6 +34,7 @@ const _courses = <_Course>[
     ['Fluency', 'Pronunciation', 'Confidence', 'Listening'],
   ),
   _Course(
+    'assets/img/english-classroom.jpg',
     'GR',
     'Grammar Classes',
     'The rules of English, explained clearly and practised properly.',
@@ -46,6 +50,7 @@ const _courses = <_Course>[
     ['Accuracy', 'Writing', 'Exam readiness'],
   ),
   _Course(
+    'assets/img/hero-online-lesson.jpg',
     'LL',
     'Linguistics & Literature',
     'For students of English language and literature at college and university.',
@@ -61,6 +66,7 @@ const _courses = <_Course>[
     ['Analysis', 'Academic writing', 'Degree support'],
   ),
   _Course(
+    'assets/img/online-tutoring.jpg',
     'TU',
     'Tuition \u2014 School, College & University',
     'Personal tuition matched to the student\u2019s own syllabus.',
@@ -108,9 +114,12 @@ class ClassesScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 18),
-        ..._courses.map((c) => Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: _CourseCard(course: c, onBook: _open),
+        ..._courses.asMap().entries.map((e) => Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: FadeInSlide(
+                delay: Duration(milliseconds: 110 * e.key),
+                child: _CourseCard(course: e.value, onBook: _open),
+              ),
             )),
         const SizedBox(height: 4),
         Text(
@@ -130,12 +139,43 @@ class _CourseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+    return Container(
+      decoration: premiumCard(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            child: SizedBox(
+              height: 120,
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(course.photo, fit: BoxFit.cover),
+                  const DecoratedBox(decoration: BoxDecoration(gradient: JLGradients.photoShade)),
+                  Positioned(
+                    left: 16,
+                    bottom: 10,
+                    child: Text(
+                      course.title,
+                      style: const TextStyle(
+                        fontFamily: 'serif',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -220,8 +260,10 @@ class _CourseCard extends StatelessWidget {
                 ),
               ],
             ),
-          ],
-        ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
