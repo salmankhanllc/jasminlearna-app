@@ -12,5 +12,5 @@ class JLConfig {
   static const String instagramUrl = 'https://www.instagram.com/itsjasminlearna';
   static const String websiteUrl = 'https://yasminuom-bot.github.io/jasminlearna/';
 
-  static const String appVersion = '1.0.0';
+  static const String appVersion = '1.0.1';
 }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../services/launcher.dart';
 
 import '../config.dart';
 import '../services/api.dart';
@@ -39,12 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> _open(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
+  Future<void> _open(String url) => openExternalLink(context, url);
 
   @override
   Widget build(BuildContext context) {

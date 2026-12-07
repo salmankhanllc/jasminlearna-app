@@ -1,8 +1,8 @@
 import 'dart:convert';
+import '../services/launcher.dart';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
 import '../services/api.dart';
@@ -110,12 +110,8 @@ class _SubScaffold extends StatelessWidget {
   }
 }
 
-Future<void> openExternal(String url) async {
-  final uri = Uri.parse(url);
-  if (await canLaunchUrl(uri)) {
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
-}
+Future<void> openExternal(BuildContext context, String url) =>
+    openExternalLink(context, url);
 
 // ---------------- Your chat name ----------------
 class _NameScreen extends StatefulWidget {
@@ -251,7 +247,7 @@ class _UpdatesScreen extends StatefulWidget {
 
 /// The version the app checks against, published on the website.
 const _versionFeedUrl = 'https://yasminuom-bot.github.io/jasminlearna/app-version.json';
-const _thisVersionCode = 1;
+const _thisVersionCode = 2;
 
 class _UpdatesScreenState extends State<_UpdatesScreen> {
   String _status = 'You are on version ${JLConfig.appVersion}.';
@@ -303,7 +299,7 @@ class _UpdatesScreenState extends State<_UpdatesScreen> {
           if (_apkUrl != null && _apkUrl!.isNotEmpty) ...[
             const SizedBox(height: 12),
             FilledButton.icon(
-              onPressed: () => openExternal(_apkUrl!),
+              onPressed: () => openExternal(context, _apkUrl!),
               icon: const Icon(Icons.download, size: 18),
               label: const Text('Download the new version'),
             ),
@@ -386,25 +382,25 @@ class _ContactScreen extends StatelessWidget {
             icon: Icons.language,
             title: 'Our website',
             subtitle: 'yasminuom-bot.github.io/jasminlearna',
-            onTap: () => openExternal(JLConfig.websiteUrl),
+            onTap: () => openExternal(context, JLConfig.websiteUrl),
           ),
           _MenuTile(
             icon: Icons.camera_alt,
             title: 'Instagram',
             subtitle: '@itsjasminlearna \u2014 the teacher\u2019s page',
-            onTap: () => openExternal(JLConfig.instagramUrl),
+            onTap: () => openExternal(context, JLConfig.instagramUrl),
           ),
           _MenuTile(
             icon: Icons.chat,
             title: 'WhatsApp',
             subtitle: 'Message the academy to book a class',
-            onTap: () => openExternal(JLConfig.whatsappUrl),
+            onTap: () => openExternal(context, JLConfig.whatsappUrl),
           ),
           _MenuTile(
             icon: Icons.call,
             title: 'Phone',
             subtitle: JLConfig.phoneDisplay,
-            onTap: () => openExternal(JLConfig.phoneTel),
+            onTap: () => openExternal(context, JLConfig.phoneTel),
           ),
         ],
       ),

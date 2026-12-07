@@ -207,7 +207,12 @@ class Api {
     final r = await http.post(
       _auth('signup'),
       headers: _headers(useSession: false),
-      body: jsonEncode({'email': email, 'password': password}),
+      body: jsonEncode({
+        'email': email,
+        'password': password,
+        'email_redirect_to':
+            'https://yasminuom-bot.github.io/jasminlearna/chat.html',
+      }),
     );
     if (r.statusCode == 200 || r.statusCode == 201) {
       final j = jsonDecode(r.body) as Map<String, dynamic>;

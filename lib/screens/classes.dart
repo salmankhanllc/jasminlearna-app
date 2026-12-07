@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../services/launcher.dart';
 
 import '../config.dart';
 import '../theme.dart';
@@ -80,12 +80,8 @@ const _courses = <_Course>[
 class ClassesScreen extends StatelessWidget {
   const ClassesScreen({super.key});
 
-  Future<void> _open(String url) async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
-  }
+  Future<void> _open(BuildContext context, String url) =>
+      openExternalLink(context, url);
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +124,7 @@ class ClassesScreen extends StatelessWidget {
 
 class _CourseCard extends StatelessWidget {
   final _Course course;
-  final void Function(String url) onBook;
+  final void Function(BuildContext, String) onBook;
   const _CourseCard({required this.course, required this.onBook});
 
   @override
@@ -212,12 +208,12 @@ class _CourseCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: GoldButton('Book on WhatsApp', icon: Icons.chat, onPressed: () => onBook(JLConfig.whatsappUrl)),
+                  child: GoldButton('Book on WhatsApp', icon: Icons.chat, onPressed: () => onBook(context, JLConfig.whatsappUrl)),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: () => onBook(JLConfig.phoneTel),
+                    onPressed: () => onBook(context, JLConfig.phoneTel),
                     icon: const Icon(Icons.call, size: 18),
                     label: const Text('Call to book'),
                   ),
